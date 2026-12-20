@@ -10,6 +10,11 @@ Verified on real hardware on 2026-12-20 on a China-market Sony ZV-1 running firm
 
 Sony ZV-1 firmware 2.01 ships with the stock Intelligent Auto / Superior Auto selection UI (`ViewAutoSelection`) and the underlying multi-frame compositing pipeline intact, hidden only by a model-pattern check in the mode-guide handler. After a single 4-byte in-place patch at offset `0x352d8` in `/usr/lib/viewUnified8.so` and a cold boot:
 
+![Intelligent Auto and Superior Auto selection screen](zv1-enhanced-auto.jpg)
+
+*On-camera screen: Intelligent Auto (green) and Superior Auto (gold iAuto+) selection restored, with Superior Auto selected.*
+
+
 1. **Native Coexistence (Intelligent Auto + Superior Auto)**: In AUTO mode, the stock two-way selection popup opens and lets you switch freely between Intelligent Auto (green) and Superior Auto (gold `iAuto+`) without losing stock Intelligent Auto.
 2. **Real Multi-Frame Compositing in JPEG**: Shooting in low light and high-contrast scenes with pure JPEG triggers multi-frame burst capture and in-camera compositing as expected; playback and EXIF are normal.
 3. **Automatic Single-Frame Fallback Under RAW**: Tested with RAW enabled in Superior Auto—the camera automatically skips multi-frame compositing and captures a normal single frame with no hang, error, or file corruption. (For daily use, keep pure JPEG in Superior Auto and use P mode with Min SS when shooting RAW.)
